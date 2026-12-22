@@ -18,6 +18,7 @@
   - [VectorBT / VectorBT PRO](#vectorbt--vectorbt-pro)
   - [Zipline-Reloaded](#zipline-reloaded)
   - [bt (Flexible Backtesting for Python)](#bt-flexible-backtesting-for-python)
+  - [PhotonTest](#photontest)
   - [QuantConnect LEAN](#quantconnect-lean)
   - [Nautilus Trader](#nautilus-trader)
   - [Backtrader (Legacy)](#backtrader-legacy)
@@ -251,6 +252,40 @@ result = bt.run(backtest)
 result.plot()
 result.display()
 ```
+
+---
+
+### PhotonTest
+
+**GitHub**: [photon-research/photontest](https://github.com/photon-research/photontest) | **Stars**: 0 at submission | **Status**: Active, [Dec 20, 2026 commit](https://github.com/photon-research/photontest/commit/8bd3663c8f9c2bde09744562f9c9595ddf1f5325)
+
+MIT-licensed Python and Rust backtester for running a portfolio of strategies against one account. It accepts Python strategies and a supported subset of RealTest-style scripts.
+
+**Strengths**:
+- Models shared cash and portfolio limits in one run.
+- Exports the equity series and trade ledger. The ledger records raw prices, simulated fills and commissions.
+
+**Weaknesses**:
+- Existing RealTest scripts may need changes. The [import guide](https://photonresearch.dev/photontest/docs/import-realtest-script) lists supported inputs and explains why some scripts are refused.
+- The example below needs the separately installed Rust wheel. Brokerage execution is in the separately licensed PhotonLive Pro add-on.
+
+**Installation** (tested on Linux with Python 3.12):
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install "photontest[data]==0.10.5" photon-rust-core
+```
+
+**Example — run the bundled portfolio and inspect the trade columns**:
+
+```bash
+work_dir=$(mktemp -d)
+PHOTONDESK_SCRIPTS_DIR="$work_dir/scripts" photontest quickstart --offline --no-open --output "$work_dir/run"
+head -n 1 "$work_dir/run/trades.csv"
+```
+
+The example uses generated prices and needs no broker account or market-data key. The report, equity CSV and trade CSV are written into the temporary folder.
 
 ---
 
